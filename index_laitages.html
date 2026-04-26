@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cuisine Placard</title>
+  <style>
+    :root {
+      --green: #2f6f53;
+      --green-2: #3f8b68;
+      --orange: #ef8d49;
+      --cream: #fffaf4;
+      --card: rgba(255,255,255,0.82);
+      --line: rgba(60, 80, 70, 0.10);
+      --text: #233129;
+      --muted: #6a766f;
+      --danger: #c54f4f;
+      --danger-bg: #fff2f1;
+      --success-bg: #edf8f1;
+      --shadow: 0 12px 30px rgba(39, 54, 47, 0.10);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(239,141,73,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(63,139,104,0.16), transparent 30%),
+        linear-gradient(180deg, #fffaf4 0%, #fffefb 40%, #f8fbf8 100%);
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero {
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(47,111,83,0.96), rgba(63,139,104,0.94));
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "🍲";
+      position: absolute;
+      right: 16px;
+      top: 10px;
+      font-size: 40px;
+      opacity: 0.22;
+    }
+
+    .hero small {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      font-size: 12px;
+      letter-spacing: .04em;
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.12;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 17px;
+      margin-bottom: 6px;
+      color: var(--green);
+    }
+
+    h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .subtxt {
+      color: rgba(255,255,255,0.88);
+      font-size: 14px;
+      line-height: 1.45;
+      max-width: 85%;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .icon-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(239,141,73,0.18), rgba(63,139,104,0.12));
+      font-size: 17px;
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      background: rgba(255,255,255,0.92);
+      border-radius: 16px;
+      padding: 13px 14px;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: .18s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: rgba(63,139,104,0.55);
+      box-shadow: 0 0 0 4px rgba(63,139,104,0.10);
+    }
+
+    .btn-plus,
+    .btn-go,
+    .btn-soft {
+      border: none;
+      cursor: pointer;
+      transition: .18s ease;
+      font-weight: 700;
+    }
+
+    .btn-plus {
+      min-width: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--orange), #f3a35d);
+      color: white;
+      font-size: 22px;
+      box-shadow: 0 10px 18px rgba(239,141,73,0.22);
+    }
+
+    .btn-go {
+      width: 100%;
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      color: white;
+      padding: 17px;
+      border-radius: 18px;
+      font-size: 15px;
+      letter-spacing: .02em;
+      box-shadow: 0 12px 22px rgba(47,111,83,0.22);
+      margin: 10px 0 14px;
+    }
+
+    .btn-soft {
+      background: rgba(47,111,83,0.08);
+      color: var(--green);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    .btn-plus:hover, .btn-go:hover, .btn-soft:hover {
+      transform: translateY(-1px);
+    }
+
+    .section-title {
+      margin-top: 14px;
+      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .food-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(63,139,104,0.10);
+      min-height: 54px;
+      cursor: pointer;
+      transition: .16s ease;
+    }
+
+    .food-chip:hover {
+      transform: translateY(-1px);
+      border-color: rgba(63,139,104,0.22);
+    }
+
+    .food-chip input[type="checkbox"] {
+      accent-color: var(--green-2);
+      transform: scale(1.2);
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    .food-chip span {
+      font-size: 14px;
+      line-height: 1.2;
+      display: block;
+    }
+
+    .food-chip small {
+      color: var(--muted);
+      font-size: 11px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .allergy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff9ec, #fff4e3);
+      border: 1px solid rgba(239,141,73,0.20);
+      font-size: 14px;
+      font-weight: 600;
+      color: #8b5a20;
+      width: 100%;
+    }
+
+    .allergy input { accent-color: var(--orange); }
+
+    .recipes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rec-card {
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(250,253,250,0.94));
+      border: 1px solid rgba(63,139,104,0.10);
+      box-shadow: 0 8px 20px rgba(39,54,47,0.06);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(63,139,104,0.10);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      margin-bottom: 10px;
+    }
+
+    .sub {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #f7faf7;
+      color: #44665a;
+      font-size: 13px;
+      line-height: 1.4;
+      border: 1px dashed rgba(63,139,104,0.18);
+      margin-bottom: 10px;
+    }
+
+    .score-pill {
+      display: inline-block;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(239,141,73,0.12);
+      color: #9a642d;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .missing {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .missing.ok {
+      background: var(--success-bg);
+      color: var(--green);
+    }
+
+    .tuto {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid rgba(63,139,104,0.10);
+      padding: 12px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #34443c;
+    }
+
+    .link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      color: white;
+      padding: 13px;
+      border-radius: 16px;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 18px rgba(47,111,83,0.18);
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 20px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.75);
+      border: 1px dashed rgba(63,139,104,0.20);
+      line-height: 1.45;
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(63,139,104,0.14);
+      font-size: 14px;
+    }
+
+    .list-row:last-child { border-bottom: none; }
+
+    .pill {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(239,141,73,0.12);
+      color: #9a642d;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 10px 6px 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="card hero">
+ <small>Simple • Mobile • Familial</small>
+<h1>Et si tu cuisinais sans te compliquer la vie ?</h1>
+<p class="subtxt">
+Choisis ce que tu as chez toi et laisse l’application te proposer des repas faciles, avec un minimum de courses à faire.
+</p>
+    </section>
+
+    <section class="card">
+      <div class="icon-title">
+        <div class="icon-badge">🧺</div>
+        <div>
+          <h2>Ajouter un ingrédient</h2>
+          <p class="muted">Ex. gingembre, ail, haricots rouges...</p>
+        </div>
+      </div>
+
+      <div class="add-row">
+        <input type="text" id="in" placeholder="Ajouter un ingrédient" onkeypress="if(event.key==='Enter') add()" />
+        <button class="btn-plus" onclick="add()">+</button>
+      </div>
+
+      <div id="categories"></div>
+    </section>
+
+    <section class="card">
+      <div class="icon-title">
+        <div class="icon-badge">🥜</div>
+        <div>
+          <h2>Contraintes</h2>
+          <p class="muted">Adapte les recettes à la maison</p>
+        </div>
+      </div>
+      <label class="allergy"><input type="checkbox" id="noAr"> Sans arachide</label>
+    </section>
+
+    <button class="btn-go" onclick="run()">Voir les recettes adaptées</button>
+
+    <section class="card">
+      <div class="recipes-head">
+        <div>
+          <h2>Idées de repas</h2>
+          <p class="muted">Les plus cohérentes et les moins coûteuses en courses apparaissent d’abord</p>
+        </div>
+        <button class="btn-soft" onclick="run()">Actualiser</button>
+      </div>
+      <div id="res"></div>
+    </section>
+
+    <section class="card">
+      <div class="icon-title">
+        <div class="icon-badge">🛒</div>
+        <div>
+          <h2>Liste rapide de ce qu’il manque</h2>
+          <p class="muted">Basée sur les recettes affichées</p>
+        </div>
+      </div>
+      <div id="shopping"></div>
+    </section>
+
+    <p class="footer-note">Vérifie toujours les allergènes sur les produits avant de cuisiner.</p>
+  </div>
+
+  <script>
+    function normalize(str) {
+      return str
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    const categoriesData = [
+      {
+        title: '🍗 Viandes',
+        key: 'proteines',
+        items: [
+          'poulet',
+          'dinde',
+          'boeuf',
+          'boeuf haché',
+          'steak',
+          'entrecôte',
+          'rumsteck',
+          'agneau',
+          'veau',
+          'mouton',
+          'canard',
+          'pintade',
+          'lapin'
+        ]
+      },
+      {
+        title: '🥛 Laitages',
+        key: 'laitages',
+        items: [
+          'lait',
+          'crème fraîche',
+          'crème liquide',
+          'crème épaisse',
+          'beurre',
+          'fromage râpé',
+          'emmental',
+          'comté',
+          'mozzarella',
+          'chèvre',
+          'parmesan',
+          'fromage blanc',
+          'yaourt nature',
+          'mascarpone',
+          'ricotta',
+          'skyr'
+        ]
+      },
+      {
+        title: '🍚 Féculents',
+        key: 'feculents',
+        items: ['riz', 'pâtes', 'plantain', 'manioc', 'placali', 'pommes de terre', 'semoule', 'blé', 'pain', 'farine']
+      },
+      {
+        title: '🥕 Légumes',
+        key: 'legumes',
+        items: ['tomate', 'oignon', 'poivron', 'carotte', 'ail', 'courgette', 'champignons', 'épinards', 'poireau']
+      },
+      {
+        title: '🧂 Sauces / bases',
+        key: 'sauces',
+        items: ["pâte d'arachide", 'concentré de tomate', 'huile', 'moutarde']
+      },
+      {
+        title: '🌿 Épices / aromates',
+        key: 'epices',
+        items: ['gingembre', 'persil', 'paprika', 'curry', 'poivre', 'muscade']
+      }
+    ];
+
+    const data = [
+      {
+        n: 'Poulet DG simplifié 🇨🇲',
+        cat: 'AFRIQUE',
+        main: 'poulet',
+        side: 'plantain',
+        all: ['poulet', 'plantain', 'carotte', 'oignon', 'poivron'],
+        optional: ['huile', 'ail'],
+        sub: "Pas de poivron ? Mets plus d'oignons.",
+        txt: 'Frire les plantains. Dorer le poulet. Sauter les légumes puis tout mélanger.',
+        url: 'https://www.marmiton.org/recettes/recette_poulet-dg_169643.aspx'
+      },
+      {
+        n: 'Mafé de poulet 🇸🇳',
+        cat: 'AFRIQUE',
+        main: 'poulet',
+        side: 'riz',
+        all: ['poulet', 'riz', "pâte d'arachide", 'tomate', 'oignon'],
+        optional: ['huile', 'ail'],
+        sub: "Pas de pâte d'arachide ? Utilise du beurre de cacahuète non sucré.",
+        txt: "Mijoter le poulet avec oignon, tomate et pâte d'arachide diluée. Servir avec le riz.",
+        url: 'https://www.marmiton.org/recettes/recette_mafe-poulet-senegal_18661.aspx',
+        ar: true
+      },
+      {
+        n: 'Chili con carne (bœuf) 🇺🇸',
+        cat: 'AMÉRIQUE',
+        main: 'boeuf haché',
+        side: 'riz',
+        all: ['boeuf haché', 'tomate', 'haricots rouges', 'oignon', 'riz'],
+        optional: ['paprika'],
+        sub: 'Pas de haricots ? Mets du maïs ou des lentilles.',
+        txt: "Cuire l'oignon et la viande, ajouter tomate et haricots, laisser mijoter puis servir avec le riz.",
+        url: 'https://www.marmiton.org/recettes/recette_chili-con-carne-facile_15415.aspx'
+      },
+      {
+        n: 'Penne tomate-poisson 🇪🇺',
+        cat: 'EUROPE',
+        main: 'poisson',
+        side: 'pâtes',
+        all: ['pâtes', 'poisson', 'tomate', 'ail', 'oignon'],
+        optional: ['persil'],
+        sub: "Pas d'ail ? Mets du persil ou un peu d'herbes.",
+        txt: "Faire revenir l'oignon, ajouter la tomate puis le poisson. Mélanger aux pâtes cuites.",
+        url: 'https://www.marmiton.org/recettes/recette_penne-a-la-tomate-et-au-poisson_72821.aspx'
+      },
+      {
+        n: 'Saumon tomate-riz express 🐟',
+        cat: 'EUROPE',
+        main: 'saumon',
+        side: 'riz',
+        all: ['saumon', 'riz', 'tomate', 'oignon'],
+        optional: ['ail', 'huile'],
+        sub: 'Pas de riz ? Sers avec manioc ou placali si tu préfères.',
+        txt: "Faire revenir l'oignon, ajouter tomate puis saumon en morceaux. Servir avec le riz chaud.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=saumon+riz+tomate'
+      },
+      {
+        n: 'Poisson sauce tomate et manioc 🌍',
+        cat: 'AFRIQUE',
+        main: 'poisson',
+        side: 'manioc',
+        all: ['poisson', 'manioc', 'tomate', 'oignon', 'poivron'],
+        optional: ['ail'],
+        sub: "Pas de poivron ? Mets plus de tomate et un peu d'ail.",
+        txt: "Faire une sauce tomate à l'oignon, cuire le poisson dedans, puis servir avec le manioc.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=poisson+sauce+tomate'
+      },
+      {
+        n: 'Placali sauce poisson simplifiée 🍛',
+        cat: 'AFRIQUE',
+        main: 'poisson',
+        side: 'placali',
+        all: ['placali', 'poisson', 'tomate', 'oignon'],
+        optional: ['ail', 'huile'],
+        sub: 'Pas de poisson ? Possible avec poulet, mais la recette sera moins typique.',
+        txt: "Préparer une sauce tomate à l'oignon avec le poisson, puis servir chaud avec le placali.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=poisson+tomate+africain'
+      },
+      {
+        n: 'Omelette tomate-oignon 🍳',
+        cat: 'EUROPE',
+        main: 'oeufs',
+        side: '',
+        all: ['oeufs', 'tomate', 'oignon'],
+        optional: ['persil', 'huile'],
+        sub: "Pas de tomate ? Fais-la juste aux oignons.",
+        txt: "Faire revenir l'oignon, ajouter la tomate puis verser les oeufs battus.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=omelette+tomate+oignon'
+      }
+,
+      {
+        n: 'Gratin de pommes de terre crème-fromage 🥔',
+        cat: 'FAMILIAL',
+        main: 'crème fraîche',
+        side: 'pommes de terre',
+        all: ['crème fraîche', 'pommes de terre', 'fromage râpé'],
+        optional: ['beurre', 'ail', 'muscade'],
+        sub: "Pas de fromage râpé ? Utilise emmental, comté ou parmesan.",
+        txt: "Couper les pommes de terre fines, ajouter crème, fromage et assaisonnement, puis cuire au four.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=gratin+pommes+de+terre+creme+fromage'
+      },
+      {
+        n: 'Pâtes crème champignons 🍝',
+        cat: 'RAPIDE',
+        main: 'crème fraîche',
+        side: 'pâtes',
+        all: ['pâtes', 'crème fraîche', 'champignons', 'oignon'],
+        optional: ['beurre', 'persil', 'parmesan'],
+        sub: "Pas de champignons ? Fais une sauce crème-fromage toute simple.",
+        txt: "Cuire les pâtes. Faire revenir oignon et champignons, ajouter la crème puis mélanger.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=pates+creme+champignons'
+      },
+      {
+        n: 'Riz crémeux façon risotto sans vin 🍚',
+        cat: 'ÉCONOMIQUE',
+        main: 'beurre',
+        side: 'riz',
+        all: ['riz', 'beurre', 'oignon', 'fromage râpé'],
+        optional: ['crème liquide', 'parmesan'],
+        sub: "Pas de parmesan ? Mets du fromage râpé classique.",
+        txt: "Faire revenir le riz avec oignon et beurre, mouiller progressivement, puis finir avec fromage et un peu de crème.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=riz+cremeux+fromage'
+      },
+      {
+        n: 'Béchamel maison au lait 🥛',
+        cat: 'BASE CUISINE',
+        main: 'lait',
+        side: '',
+        all: ['lait', 'beurre', 'farine'],
+        optional: ['muscade', 'poivre', 'fromage râpé'],
+        sub: "Base parfaite pour gratins, lasagnes, croque-monsieur ou légumes au four.",
+        txt: "Faire fondre le beurre, ajouter la farine, puis verser le lait petit à petit jusqu’à épaississement.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=bechamel+maison+lait+beurre+farine'
+      },
+      {
+        n: 'Croque-monsieur dinde fromage 🥪',
+        cat: 'FAMILIAL',
+        main: 'fromage râpé',
+        side: 'pain',
+        all: ['pain', 'fromage râpé', 'dinde'],
+        optional: ['beurre', 'crème fraîche', 'lait'],
+        sub: "Version sans porc : utilise de la dinde ou du poulet.",
+        txt: "Garnir le pain avec dinde et fromage, ajouter un peu de crème si souhaité, puis gratiner.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=croque+monsieur+dinde+fromage'
+      },
+      {
+        n: 'Poulet crème moutarde 🍗',
+        cat: 'VIANDE',
+        main: 'poulet',
+        side: 'riz',
+        all: ['poulet', 'crème fraîche', 'moutarde', 'riz'],
+        optional: ['oignon', 'beurre'],
+        sub: "Pas de riz ? Sers avec pâtes ou pommes de terre.",
+        txt: "Dorer le poulet, ajouter crème et moutarde, laisser mijoter puis servir avec le riz.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=poulet+creme+moutarde'
+      },
+      {
+        n: 'Purée maison au lait et beurre 🥔',
+        cat: 'DOUX',
+        main: 'lait',
+        side: 'pommes de terre',
+        all: ['pommes de terre', 'lait', 'beurre'],
+        optional: ['crème fraîche', 'muscade'],
+        sub: "Très pratique pour les enfants et facile à mâcher.",
+        txt: "Cuire les pommes de terre, écraser avec lait chaud et beurre jusqu’à texture douce.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=puree+maison+lait+beurre'
+      },
+      {
+        n: 'Sauce au yaourt ail et herbes 🌿',
+        cat: 'FRAIS',
+        main: 'yaourt nature',
+        side: '',
+        all: ['yaourt nature', 'ail', 'persil'],
+        optional: ['huile', 'poivre'],
+        sub: "Parfait avec viandes grillées, pommes de terre, semoule ou crudités.",
+        txt: "Mélanger yaourt, ail, herbes et assaisonnement. Servir frais.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=sauce+yaourt+ail+herbes'
+      },
+      {
+        n: 'Tarte salée chèvre tomate 🥧',
+        cat: 'FOUR',
+        main: 'chèvre',
+        side: '',
+        all: ['chèvre', 'tomate', 'crème fraîche'],
+        optional: ['oignon', 'moutarde'],
+        sub: "Pas de pâte indiquée ? Tu peux utiliser pain, semoule ou pommes de terre en base selon ce que tu as.",
+        txt: "Mélanger crème et chèvre, ajouter tomate, assaisonner puis cuire au four sur une base salée.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=tarte+chevre+tomate'
+      },
+      {
+        n: 'Gratin courgette mozzarella 🧀',
+        cat: 'LÉGUMES',
+        main: 'mozzarella',
+        side: '',
+        all: ['courgette', 'mozzarella', 'crème liquide'],
+        optional: ['ail', 'parmesan'],
+        sub: "Pas de crème liquide ? Mets crème fraîche ou un peu de lait.",
+        txt: "Couper les courgettes, ajouter crème et mozzarella, puis gratiner au four.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=gratin+courgette+mozzarella'
+      },
+      {
+        n: 'Dessert fromage blanc express 🍯',
+        cat: 'DESSERT',
+        main: 'fromage blanc',
+        side: '',
+        all: ['fromage blanc'],
+        optional: ['yaourt nature'],
+        sub: "Base dessert rapide : ajoute sucre, miel, fruit ou biscuit selon ce que tu as.",
+        txt: "Servir le fromage blanc bien frais avec la garniture disponible.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=dessert+fromage+blanc'
+      },
+      {
+        n: 'Crème dessert au mascarpone 🍰',
+        cat: 'DESSERT',
+        main: 'mascarpone',
+        side: '',
+        all: ['mascarpone', 'lait'],
+        optional: ['yaourt nature', 'fromage blanc'],
+        sub: "Mascarpone + lait donne une crème rapide pour verrines ou desserts simples.",
+        txt: "Détendre le mascarpone avec un peu de lait, sucrer selon goût et servir frais.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=creme+dessert+mascarpone'
+      },
+      {
+        n: 'Ricotta pâtes tomate 🍝',
+        cat: 'RAPIDE',
+        main: 'ricotta',
+        side: 'pâtes',
+        all: ['ricotta', 'pâtes', 'tomate'],
+        optional: ['ail', 'parmesan'],
+        sub: "Pas de ricotta ? Remplace par fromage frais ou crème.",
+        txt: "Mélanger ricotta et tomate chaude, puis enrober les pâtes.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=ricotta+pates+tomate'
+      },
+      {
+        n: 'Bol skyr salé aux herbes 🥣',
+        cat: 'FRAIS',
+        main: 'skyr',
+        side: '',
+        all: ['skyr', 'persil'],
+        optional: ['ail', 'poivre'],
+        sub: "À utiliser comme sauce fraîche avec viande, pommes de terre ou riz.",
+        txt: "Mélanger skyr, herbes et assaisonnement. Servir comme sauce froide.",
+        url: 'https://www.marmiton.org/recettes/recherche.aspx?aqt=skyr+sale+herbes'
+      }
+    ];
+
+    function renderCategories() {
+      const container = document.getElementById('categories');
+      container.innerHTML = '';
+
+      categoriesData.forEach(category => {
+        const title = document.createElement('div');
+        title.className = 'section-title';
+        title.textContent = category.title;
+        container.appendChild(title);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid';
+        grid.id = category.key;
+
+        category.items.forEach(item => {
+          const label = document.createElement('label');
+          label.className = 'food-chip';
+          label.innerHTML = `<input type="checkbox" value="${item}"><span>${item}</span>`;
+          grid.appendChild(label);
+        });
+
+        container.appendChild(grid);
+      });
+    }
+
+    function guessCategory(value) {
+      const v = normalize(value);
+      if (['poulet', 'dinde', 'canard', 'pintade', 'boeuf', 'boeuf hache', 'boeuf haché', 'steak', 'entrecote', 'entrecôte', 'rumsteck', 'agneau', 'veau', 'mouton', 'lapin'].includes(v)) return 'proteines';
+      if (['lait', 'creme fraiche', 'crème fraîche', 'creme liquide', 'crème liquide', 'creme epaisse', 'crème épaisse', 'beurre', 'fromage rape', 'fromage râpé', 'emmental', 'comte', 'comté', 'mozzarella', 'chevre', 'chèvre', 'parmesan', 'fromage blanc', 'yaourt nature', 'mascarpone', 'ricotta', 'skyr'].includes(v)) return 'laitages';
+      if (['riz', 'pates', 'pâtes', 'plantain', 'manioc', 'placali', 'pommes de terre', 'semoule', 'ble', 'blé', 'pain', 'farine'].includes(v)) return 'feculents';
+      if (['tomate', 'oignon', 'poivron', 'carotte', 'ail'].includes(v)) return 'legumes';
+      if (["pate d'arachide", "pâte d'arachide", 'concentre de tomate', 'concentré de tomate', 'huile'].includes(v)) return 'sauces';
+      if (['gingembre', 'persil', 'paprika', 'curry'].includes(v)) return 'epices';
+      return 'legumes';
+    }
+
+    function add() {
+      const i = document.getElementById('in');
+      const value = i.value.trim();
+      if (!value) return;
+
+      const category = guessCategory(value);
+      const target = document.getElementById(category);
+      const l = document.createElement('label');
+      l.className = 'food-chip';
+      l.innerHTML = `<input type="checkbox" value="${value}" checked><div><span>${value}</span><small>ajouté</small></div>`;
+      target.prepend(l);
+      i.value = '';
+    }
+
+    function getChosen() {
+      return Array.from(document.querySelectorAll('#categories input:checked')).map(x => normalize(x.value));
+    }
+
+    function run() {
+      const chosen = getChosen();
+      const noAr = document.getElementById('noAr').checked;
+      const out = document.getElementById('res');
+      const shopping = document.getElementById('shopping');
+      out.innerHTML = '';
+      shopping.innerHTML = '';
+
+      const matches = data
+        .filter(r => !(noAr && r.ar))
+        .map(r => {
+          const main = normalize(r.main);
+          const side = normalize(r.side || '');
+          const required = r.all.map(normalize);
+          const optional = (r.optional || []).map(normalize);
+          const hasMain = chosen.includes(main);
+          const hasSide = side ? chosen.includes(side) : false;
+          const miss = required.filter(x => !chosen.includes(x));
+          const presentRequired = required.filter(x => chosen.includes(x)).length;
+          const presentOptional = optional.filter(x => chosen.includes(x)).length;
+          const score = (hasMain ? 100 : 0) + (hasSide ? 25 : 0) + (presentRequired * 8) + (presentOptional * 2) - (miss.length * 10);
+          return { ...r, miss, hasMain, hasSide, score };
+        })
+        .filter(r => r.hasMain)
+        .sort((a, b) => b.score - a.score || a.miss.length - b.miss.length);
+
+      if (!matches.length) {
+        out.innerHTML = `<div class="empty">Aucune recette vraiment cohérente trouvée. Le site ne propose maintenant que des plats basés sur un ingrédient principal réellement coché chez toi.</div>`;
+        shopping.innerHTML = `<div class="empty">La liste manquante apparaîtra ici quand une recette cohérente sera trouvée.</div>`;
+        return;
+      }
+
+      const missingCounts = {};
+
+      matches.forEach(r => {
+        r.miss.forEach(item => {
+          missingCounts[item] = (missingCounts[item] || 0) + 1;
+        });
+
+        const d = document.createElement('div');
+        d.className = 'rec-card';
+        d.innerHTML = `
+          <span class="tag">${r.cat}</span>
+          <h3>${r.n}</h3>
+          <span class="sub">🍽️ Aliment principal : ${r.main}${r.side ? `<br>🍚 Accompagnement : ${r.side}` : ''}<br>💡 ${r.sub}</span>
+          <div class="score-pill">Courses à faire : ${r.miss.length}</div>
+          <div class="missing ${r.miss.length ? '' : 'ok'}">🛒 Manque : ${r.miss.length ? r.miss.join(', ') : 'Rien, tu as tout.'}</div>
+          <div class="tuto"><b>Préparation :</b><br>${r.txt}</div>
+          <a href="${r.url}" class="link" target="_blank" rel="noopener noreferrer">Ouvrir la recette complète</a>
+        `;
+        out.appendChild(d);
+      });
+
+      const sortedMissing = Object.entries(missingCounts).sort((a, b) => b[1] - a[1]);
+      if (!sortedMissing.length) {
+        shopping.innerHTML = `<div class="empty">Tu as déjà les ingrédients principaux pour les recettes affichées.</div>`;
+      } else {
+        sortedMissing.forEach(([item, count]) => {
+          const row = document.createElement('div');
+          row.className = 'list-row';
+          row.innerHTML = `<span style="text-transform:capitalize">${item}</span><span class="pill">utile pour ${count} recette(s)</span>`;
+          shopping.appendChild(row);
+        });
+      }
+    }
+
+    renderCategories();
+    run();
+  </script>
+</body>
+</html>
